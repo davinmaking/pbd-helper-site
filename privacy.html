@@ -124,7 +124,8 @@
     hanya dalam memori tab cetakan dan terpadam sebaik sahaja tab itu ditutup — setiap jana baharu
     perlu ditandatangan semula.</li>
   </ul>
-  <p>Tiada data murid disimpan dalam storan tempatan.</p>
+  <p>PBD Helper tidak menyimpan nama, No. KP atau gred murid dalam storan tempatan. Jika anda sendiri menulis nama murid dalam ayat ulasan
+  atau intervensi, nama itu tersimpan bersama ayat itu.</p>
 
   <h2>4. Data Yang Dihantar ke Pelayan Kami</h2>
   <p>Extension menghubungi pelayan kami (<code>davinhub-api.davin-making.workers.dev</code>) untuk empat
@@ -135,13 +136,14 @@
     tambah supaya kami boleh balas, versi Extension, pelan (Percuma/Pro), penanda produk
     ("PBD Helper"), jenis pelayar (user agent), dan rekod proses terakhir (jika ada): jenis proses,
     masa, bilangan, kod ralat serta ayat hasil dan amaran. Ayat itu boleh menyebut nama kelas, mata
-    pelajaran, atau apa yang tertulis dalam sel fail Excel anda (contohnya TP atau markah). PBD Helper
-    tidak menambah nama murid ke dalamnya. Nombor yang berbentuk No. KP disamarkan secara automatik
+    pelajaran, serta TP atau markah yang ditolak daripada fail Excel anda. Teks lain dalam sel yang ditolak (contohnya nama
+    yang tersalah lajur) tidak dihantar; hanya bilangan aksaranya. Nombor yang berbentuk No. KP disamarkan secara automatik
     dalam nota dan rekod itu. Dalam amaran fail Excel, isi lajur No IC sentiasa disamarkan, apa pun
     bentuknya. Nombor pengenalan dalam bentuk lain yang anda taip sendiri dalam nota tidak disamarkan. Dialog memberi
     amaran supaya anda tidak menulis nama atau No. KP murid dalam nota. Laporan ini juga
-    mencetuskan satu pemberitahuan kepada pembangun melalui Telegram (kandungan sama), semata-mata
-    untuk membantu kami membaiki masalah. Laporan yang dihantar disimpan selama yang perlu untuk
+    mencetuskan satu pemberitahuan kepada pembangun melalui Telegram (kandungan sama), dan diproses oleh
+    perkhidmatan AI (Claude, daripada Anthropic) bersama rekod lesen dan pesanan bagi e-mel yang anda beri, untuk mencari punca dan menulis draf balasan.
+    Semuanya semata-mata untuk membantu kami membaiki masalah. Laporan yang dihantar disimpan selama yang perlu untuk
     menyelesaikan isu, dan boleh dipadam atas permintaan. Tiada apa-apa dihantar melainkan anda
     memilih untuk menghantarnya.</li>
     <li><strong>Pengesahan lesen (semasa mengisi keputusan PBD):</strong> Untuk menyokong pelan Pro,
@@ -149,6 +151,8 @@
     kelas&ndash;mata pelajaran), Extension bertanya pelayan lesen kami sama ada kelas itu dibenarkan.
     Ia menghantar satu hash SHA-256 <strong>tanpa nama</strong> bagi ID pengguna SPPB anda sendiri,
     ID kelas (cmid), satu ID peranti rawak, kunci lesen jika ada, serta versi Extension. Tiada nama atau No. KP murid.
+    Pelayan mengira bilangan pengisian bagi setiap jam. Bagi pelan percuma, pelayan juga menyimpan hash itu bersama ID kelas percuma anda,
+    masa akhir digunakan dan bilangan pengisian.
     Pengisian Ulasan Guru Kelas (percuma) tidak membuat sebarang panggilan pengesahan lesen. Pelan
     percuma dibenarkan untuk 1 kelas&ndash;mata pelajaran; pelan Pro (tanpa had) memerlukan kunci
     lesen yang sah. Jika anda membuka halaman belian dari dalam panel (sejak v1.4.3), pautan itu membawa hash
@@ -177,18 +181,18 @@
   oleh <strong>Billplz</strong> (FPX): butiran bank anda dimasukkan di halaman Billplz dan tidak pernah sampai
   ke pelayan kami. Resit dikeluarkan oleh EDUHELPER RESOURCES.</p>
   <p>Laman web ini (pbd.davinhub.com) menghantar satu <strong>kiraan lawatan halaman</strong> ke pelayan kami
-  untuk statistik penggunaan: laluan halaman dan halaman perujuk sahaja, tanpa cookie dan tanpa sebarang
-  pengenalan pengguna. Ia tidak dikaitkan dengan akaun SPPB atau kunci lesen anda. Extension sendiri tidak
-  mempunyai sebarang analitik.</p>
+  untuk statistik penggunaan: laluan halaman, laman perujuk, negara, dan satu hash yang dikira daripada alamat IP dan jenis pelayar.
+  Hash itu bertukar setiap hari dan alamat IP itu sendiri tidak disimpan. Tiada cookie digunakan, dan kiraan ini tidak dikaitkan dengan akaun SPPB atau
+  kunci lesen anda. Extension tidak menghantar data analitik berasingan; bilangan pengisian dikira daripada pengesahan lesen (Seksyen 4).</p>
 
   <h2>6. Data Yang TIDAK Dikumpul</h2>
   <ul>
     <li>Kami <strong>tidak</strong> mengumpul atau menyimpan data murid (nama, No. KP, Tahap
     Penguasaan, markah UASA, ulasan) di mana-mana pelayan. Pengecualian yang mungkin ialah apa yang
-    tertulis dalam fail Excel anda dan disebut dalam rekod proses pada laporan yang anda sendiri pilih untuk
+    anda sendiri tulis dalam nota, atau satu TP atau markah yang ditolak daripada fail Excel anda (tanpa menyatakan murid mana), pada laporan yang anda sendiri pilih untuk
     hantar (Seksyen 4).</li>
-    <li>Kami <strong>tidak</strong> menggunakan cookies penjejak atau analitik pihak ketiga (satu-satunya kiraan ialah lawatan halaman laman web tanpa identiti, Seksyen 5).</li>
-    <li>Kami <strong>tidak</strong> menjual atau memindahkan data pengguna kepada pihak ketiga.</li>
+    <li>Kami <strong>tidak</strong> menggunakan cookies penjejak atau analitik pihak ketiga (kiraan kami sendiri diterangkan dalam Seksyen 4 dan 5).</li>
+    <li>Kami <strong>tidak</strong> menjual data pengguna, dan tidak memindahkannya kepada pihak ketiga selain penyedia perkhidmatan yang dinamakan dalam dasar ini.</li>
   </ul>
 
   <h2>7. Kebenaran Extension</h2>
@@ -204,8 +208,8 @@
     tidak mengubah data laporan, dan tidak menghantar apa-apa. Skrip
     hanya berjalan pada moeissppb.moe.gov.my.</li>
     <li><strong>storage:</strong> Untuk menyimpan perkara dalam Seksyen 3 pada peranti anda (status lesen, ayat ulasan dan
-    intervensi anda, tetapan dan rekod kelas), serta draf dan data cetakan dalam memori sesi (Seksyen 2). Tiada nama atau No. KP murid
-    ditulis ke storan kekal.</li>
+    intervensi anda, tetapan dan rekod kelas), serta draf dan data cetakan dalam memori sesi (Seksyen 2). PBD Helper tidak menulis nama atau No. KP murid
+    ke storan kekal, melainkan anda sendiri menulisnya dalam ayat itu.</li>
     <li><strong>host (moeissppb.moe.gov.my):</strong> Untuk membaca senarai kelas anda sendiri dan
     menyimpan skor, dalam aplikasi SPPB yang anda sudah log masuk.</li>
     <li><strong>host (davinhub-api.davin-making.workers.dev):</strong> Untuk pengesahan lesen (setiap

@@ -4,7 +4,7 @@
 
 ## Fakta utama
 - Nama: PBD Helper
-- Versi semasa: 1.4.4 (tersedia di Chrome Web Store, 21 Oktober 2026)
+- Versi semasa: 1.5.0 (tersedia di Chrome Web Store, 24 Disember 2026)
 - Jenis: Chrome / Chromium extension (Chrome, Edge, Brave, Opera). Ia extension komputer, bukan aplikasi telefon atau Safari.
 - Sistem disokong: SPPB / MOEIS / IDME (moeissppb.moe.gov.my)
 - Fungsi: isi PBD iaitu Tahap Penguasaan (TP1 hingga TP6), Usaha Murid, Ulasan Guru, Kemahiran bahasa (Mendengar & Bertutur / Membaca / Menulis, atau LSRW) dan Intervensi; markah UASA (0–100) melalui Excel (Pro, sejak v1.4); cetak laporan PBD seluruh kelas (Cetakan Laporan).
@@ -17,7 +17,7 @@
 
 ## Soalan lazim
 - **Apa itu PBD Helper?** Chrome extension (panel sisi) untuk isi PBD di SPPB (MOEIS/IDME): Tahap Penguasaan, Usaha, Ulasan, Kemahiran, Intervensi, Excel pukal berbilang kelas, dan Markah UASA melalui Excel (Pro). Panel dibuka dengan skrin "Rumah" (pilih tugas, kemudian pilih kelas terus dalam panel).
-- **Bagaimana ia elak menulis ganti kerja guru?** Semasa mengisi dalam panel, skrin "Semak sebelum tulis" menunjukkan berapa murid akan ditulis, medan demi medan, dan menyenaraikan nama murid yang tidak disentuh mengikut sebab (sudah ada TP, Tidak Ditaksir, belum diberi TP, di luar cubaan ulang). Hanya murid yang belum ada TP tersimpan, atau yang guru ubah kali itu, akan ditulis.
+- **Bagaimana ia elak menulis ganti kerja guru?** Semasa mengisi PBD dalam panel, skrin "Semak sebelum tulis" menunjukkan berapa murid akan ditulis, medan demi medan, dan menyenaraikan nama murid yang tidak disentuh mengikut sebab (sudah ada TP, Tidak Ditaksir, belum diberi TP, di luar cubaan ulang). Hanya murid yang belum ada TP tersimpan, atau yang guru ubah kali itu, akan ditulis.
 - **Adakah ia rasmi daripada KPM?** Tidak. Alat bebas; bukan produk rasmi KPM/SPPB.
 - **Berapa harganya?** Percuma untuk 1 kelas–mata pelajaran; Pro RM59 sekali bayar, tanpa had kelas–mata pelajaran + Markah UASA, terikat pada akaun SPPB.
 - **Apa itu Cetakan Laporan?** Ciri percuma: dari Rumah pilih "Cetak Laporan PBD" dan kelas anda, tekan "Jana cetakan kelas", dan cetak laporan PBD & Kemahiran seluruh kelas — setiap murid bermula di muka surat baharu. Susun atur dioptimumkan untuk cetakan; data 1:1 dari SPPB, tiada yang diubah.
@@ -25,10 +25,10 @@
 - **Panel saya nampak lain. Kenapa?** Panel PBD Helper mempunyai rupa baharu. Bahagian atasnya kini hijau dan menunjukkan kelas yang sedang terbuka di SPPB. Semasa mengisi, satu baris langkah (Isi, Semak, Tulis, Selesai) menunjukkan anda di langkah mana. “Panduan ↗” di bahagian bawah panel membuka panduan di laman web ini. Pelayar anda mengemas kini extension secara automatik. Untuk menyemak versi, buka chrome://extensions (Edge: edge://extensions). Untuk mengemas kini serta-merta, hidupkan “Developer mode” (Chrome: kanan atas) dan tekan Update.
 
 ## Banding dengan alternatif
-- Tiga extension isi PBD tersedia di Chrome Web Store (semakan 17 November 2026): PBD Helper, Pantas PBD Helper (Cikgu Aime; dahulu dikenali sebagai IDME PBD Helper) dan myPBD Assistant (cikgujep). Ketiga-tiganya mengisi TP, Usaha, Ulasan, Kemahiran dan Intervensi melalui panel sisi, memproses data murid dalam pelayar, dan bukan produk rasmi KPM.
-- PBD Helper: skrin "Semak sebelum tulis" sebelum apa-apa ditulis, yang semasa mengisi dalam panel menyenaraikan nama murid yang tidak disentuh; baca semula setiap murid selepas simpan (ditanda "Tersimpan" atau "Gagal"), tidak menulis ganti ulasan yang guru taip sendiri, cetakan laporan penuh seluruh kelas percuma, Ulasan Guru Kelas percuma; Excel pukal dan Markah UASA (melalui Excel) dalam Pro (RM59 sekali bayar, terikat pada akaun SPPB). Tiada integrasi e-Rekod, tiada cadangan ulasan AI, tiada Pentaksiran Prasekolah.
+- Ada banyak extension PBD di Chrome Web Store. Tiga dibandingkan di laman ini (semakan 24 Disember 2026): PBD Helper, Pantas PBD Helper (Cikgu Aime; dahulu dikenali sebagai IDME PBD Helper) dan myPBD Assistant (cikgujep). Ketiga-tiganya mengisi TP, Usaha, Ulasan, Kemahiran dan Intervensi melalui panel sisi, memproses data murid dalam pelayar, dan bukan produk rasmi KPM.
+- PBD Helper: semasa mengisi PBD dalam panel, skrin "Semak sebelum tulis" menyenaraikan nama murid yang tidak disentuh; baca semula setiap murid selepas simpan (ditanda "Tersimpan" atau "Gagal"), tidak menulis ganti ulasan yang guru taip sendiri, cetakan laporan penuh seluruh kelas percuma, Ulasan Guru Kelas percuma; Excel pukal dan Markah UASA (melalui Excel) dalam Pro (RM59 sekali bayar, terikat pada akaun SPPB). Tiada integrasi e-Rekod, tiada cadangan ulasan AI, tiada Pentaksiran Prasekolah.
 - Pantas PBD Helper: senarai ciri paling panjang — import e-Rekod (TP, Usaha, Ulasan, Kemahiran) percuma; isian UASA (sejak v5.5.0 termasuk markah dari Excel, padan ikut nama), cadangan ulasan AI, auto-intervensi, Pentaksiran Prasekolah (sejak v5.7.0), Excel (Borang Transit .xlsx yang dijana dengan TP sedia ada, serta import Templat Pelaporan PBD) dan Ulasan Guru Kelas dalam pelan Pro berbayar; komuniti pengguna paling besar. Sejak v5.0 ia juga membaca semula murid selepas simpan (tanda ✓/✗) dan Pro diaktifkan satu klik di halaman pembayaran. Penyenaraian Pantas PBD Helper tidak menyebut cetakan laporan; pembangun yang sama menerbitkan extension berasingan untuk cetakan satu muka surat (PBD OnePage).
-- myPBD Assistant: percuma sepenuhnya tanpa pelan Pro, termasuk Excel pukal dan Ulasan Guru Kelas.
+- myPBD Assistant: percuma sepenuhnya tanpa pelan Pro, termasuk Excel pukal, Ulasan Guru Kelas dan cetakan laporan muat satu helaian A4 setiap murid.
 - Perbandingan penuh dan neutral, ditulis oleh pembangun PBD Helper: https://pbd.davinhub.com/banding
 
 ## Pautan
