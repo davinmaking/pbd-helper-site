@@ -3,9 +3,16 @@
 Public landing + privacy policy for the **PBD Helper** Chrome extension.
 Static HTML, no build step. Mirrors `smis-helper-site`.
 
-- `index.html` — landing (lean v1; iterate later)
+- `index.html` — landing
+- `panduan.html` — guide
+- `banding.html` — comparison of three extensions (linked from the footer only)
+- `beli.html` / `success.html` — buy Pro, and the key page after payment
 - `privacy.html` — privacy policy (CWS requires this URL live)
-- `icon128.png` / `favicon.png` — teal brand mark (copied from the extension)
+- `terma.html` — terms of sale and refunds
+- `404.html`, `llms.txt`
+- `site.css` — shared styles and colour tokens; bump `?v=` on every page when it changes
+- `fonts/` — Hanken Grotesk, self-hosted (licence in `fonts/OFL.txt`)
+- `icon128.png` / `favicon.png` — brand mark
 - `_headers`, `robots.txt`, `sitemap.xml`
 
 ## Deploy (Cloudflare Pages — one-time setup)

@@ -3,35 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/icon128.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=20261224">
+  <link rel="apple-touch-icon" href="/icon128.png?v=20261224">
   <title>Halaman tidak dijumpai — PBD Helper</title>
   <meta name="robots" content="noindex">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20260902b">
+  <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=20261224">
   <style>
-    .page-main { max-width: 820px; margin: 0 auto; padding: 56px 20px 72px; line-height: 1.75; }
-    .page-main h1 { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; color: var(--n-900); }
-    .page-main p, .page-main li { font-size: 0.97rem; color: var(--ink); margin-bottom: 8px; }
-    .page-main ul { padding-left: 22px; }
-    .page-main a { color: var(--teal); }
+    .page-main p { margin: 8px 0 24px; color: var(--ink-soft); font-size: 18px; }
+    .ways { list-style: none; }
+    .ways a { display: flex; padding: 0; align-items: center; min-height: 44px; margin: -8px 0; font-weight: 600; color: var(--teal-deep); text-underline-offset: 4px; }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Langkau ke kandungan</a>
   <nav aria-label="Navigasi utama">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="/icon128.png" alt="" aria-hidden="true" width="28" height="28">PBD <span>Helper</span></a>
-      <a href="/" class="nav-back">&larr; Laman utama</a>
+      <a href="/" class="nav-logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="36" height="36">PBD Helper</a>
+      <a href="/" class="nav-back">Laman utama</a>
     </div>
   </nav>
 
   <main class="page-main" id="main">
-    <h1>Halaman ini tidak dijumpai</h1>
+    <h1 class="sh-title">Halaman ini tidak dijumpai</h1>
     <p>Pautan mungkin tersalah taip, atau halaman ini sudah dialihkan. Cuba salah satu halaman ini:</p>
-    <ul>
+    <ul class="ways box box-rows">
       <li><a href="/">Laman utama PBD Helper</a></li>
       <li><a href="/panduan">Panduan langkah demi langkah</a></li>
       <li><a href="/banding">Banding pilihan</a></li>
@@ -43,8 +40,8 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="logo"><img src="/icon128.png" alt="" aria-hidden="true" width="26" height="26">PBD <span>Helper</span></div>
-          <p>Isi skor PBD di SPPB dengan pantas, untuk guru-guru di seluruh Malaysia.</p>
+          <div class="logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="32" height="32">PBD Helper</div>
+          <p>Isi skor PBD di SPPB dengan pantas, untuk <span class="nb">guru-guru</span> di seluruh Malaysia.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
@@ -58,7 +55,7 @@
             <h3>Lain-lain</h3>
             <a href="/privacy">Privasi</a>
             <a href="/terma">Terma</a>
-            <a href="mailto:hi@davinhub.com">Emel</a>
+            <a href="mailto:hi@davinhub.com"><span class="nb">E-mel</span></a>
           </div>
         </div>
       </div>
@@ -66,6 +63,7 @@
         PBD Helper ialah alat bantuan pihak ketiga yang dibina secara bebas. Ia TIDAK berafiliasi, ditaja, atau disahkan oleh Kementerian Pendidikan Malaysia (KPM/MOE) atau sistem SPPB. PBD Helper hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar dan tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Semua data murid kekal dalam SPPB.
       </p>
       <div class="footer-bottom">
+        <p class="footer-other">Alat lain: <a href="https://pajsk.davinhub.com/">PAJSK Helper</a> &middot; <a href="https://smis.davinhub.com/">SMIS Helper</a></p>
         <p>&copy; 2026 PBD Helper.</p>
         <a href="/privacy">Dasar Privasi</a>
       </div>

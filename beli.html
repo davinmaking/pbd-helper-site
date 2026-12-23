@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="icon128.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=20261224">
+  <link rel="apple-touch-icon" href="/icon128.png?v=20261224">
   <title>Beli PBD Helper Pro — RM59 sekali bayar</title>
   <meta name="description" content="Dapatkan PBD Helper Pro — isi PBD untuk semua kelas tanpa had. RM59 sekali bayar, bukan langganan.">
   <link rel="canonical" href="https://pbd.davinhub.com/beli">
@@ -14,17 +14,16 @@
   <meta property="og:url" content="https://pbd.davinhub.com/beli">
   <meta property="og:locale" content="ms_MY">
   <meta property="og:site_name" content="PBD Helper">
-  <meta property="og:image" content="https://pbd.davinhub.com/og-image-v14.png">
+  <meta property="og:image" content="https://pbd.davinhub.com/og-image-v15.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Beli PBD Helper Pro — RM59 sekali bayar">
   <meta name="twitter:description" content="Dapatkan PBD Helper Pro — isi PBD untuk semua kelas tanpa had. RM59 sekali bayar, bukan langganan.">
-  <meta name="twitter:image" content="https://pbd.davinhub.com/og-image-v14.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20260902b">
+  <meta name="twitter:image" content="https://pbd.davinhub.com/og-image-v15.png">
+  <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=20261224">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,176 +53,125 @@
   }
   </script>
   <style>
-    a { color: var(--teal); }
-
-    /* Section header trio */
-    .sh-label { font-size: 0.85rem; font-weight: 700; color: var(--teal); margin-bottom: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
-    
-    /* Page */
+    a { color: var(--teal-deep); text-underline-offset: 4px; }
     .page { padding: 48px 0 64px; }
-    @media(min-width:768px) { .page { padding: 72px 0 80px; } }
-    .buy-head { text-align: center; margin-bottom: 44px; }
-
-
-    /* Buy grid: benefits panel + form card */
-    .buy-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 900px; margin: 0 auto; align-items: start; }
-    @media(min-width:860px) { .buy-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
-    @media(max-width:859px) { .buy-grid .buy-card { order: -1; } }  /* mobile: pay form leads, benefits panel below */
-
-    /* Benefits panel (teal-deep, matches index teaser/plan.popular) */
-    .buy-panel { background: var(--teal-deep); color: var(--white); border-radius: 18px; padding: 32px 28px; box-shadow: 0 24px 50px -24px rgba(11,94,77,0.5); }
-    .buy-panel .pop-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; background: rgba(255,255,255,0.18); color: var(--white); padding: 4px 12px; border-radius: 99px; margin-bottom: 16px; letter-spacing: 0.03em; }
-    .buy-panel h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
-    .buy-panel .panel-sub { color: rgba(255,255,255,0.82); font-size: 0.92rem; margin-bottom: 22px; }
-    .panel-list { list-style: none; margin-bottom: 24px; }
-    .panel-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; padding: 7px 0; line-height: 1.45; color: rgba(255,255,255,0.94); }
-    .panel-list li svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 2px; color: #9bd8c6; }
-    .panel-trust { border-top: 1px solid rgba(255,255,255,0.16); padding-top: 18px; display: grid; gap: 14px; }
-    .panel-trust-item { display: flex; align-items: flex-start; gap: 11px; }
-    .panel-trust-item svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: #9bd8c6; }
-    .panel-trust-item strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
-    .panel-trust-item small { font-size: 0.8rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
-
-    /* Form card (white) */
-    .buy-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 32px 28px; box-shadow: 0 24px 50px -30px rgba(11,94,77,0.28); }
-    .buy-card .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
-    .buy-card .price { font-size: 2.5rem; font-weight: 800; color: var(--teal-deep); line-height: 1; }
-    .buy-card .price-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 24px; }
-    .buy-card hr { border: none; border-top: 1px solid var(--line); margin-bottom: 24px; }
-
-    .field { margin-bottom: 16px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--n-900); margin-bottom: 6px; }
-    label .opt { font-weight: 400; color: var(--muted); }
-    input[type="email"], input[type="text"] {
-      width: 100%; padding: 12px 14px; border: 1px solid var(--n-200); border-radius: 10px;
-      font: inherit; font-size: 1rem; color: var(--ink); background: var(--white);
-      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    input::placeholder { color: var(--muted); }
-    input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,124,102,0.12); }
-
-    /* Pay button (matches index .btn-teal) */
-    .btn-pay {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 15px; min-height: 44px; margin-top: 22px;
-      background: var(--teal); color: var(--white); font-weight: 700;
-      border-radius: 12px; border: none; cursor: pointer; font-size: 1rem; font-family: inherit;
-      transition: background 0.15s;
-    }
-    .btn-pay:hover:not(:disabled) { background: var(--teal-deep); }
-    .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    #err { margin-top: 12px; font-size: 0.88rem; color: var(--bad); min-height: 1.4em; }
-
-    .trust { margin-top: 18px; font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.6; }
-
-    @media (max-width: 520px) {
-      .buy-card, .buy-panel { padding: 28px 22px; }
-      .buy-card .price { font-size: 2.1rem; }
-    }
-    .uh-note { margin: 0 0 14px; padding: 10px 12px; font-size: 0.85rem; line-height: 1.5; color: var(--n-700); background: var(--n-50); border: 1px solid var(--line); border-radius: 10px; }
-    .uh-note[hidden] { display: none; }
+    @media (min-width: 768px) { .page { padding: 72px 0 80px; } }
+    .buy-head { max-width: 920px; margin: 0 auto 32px; }
+    .buy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 920px; margin: 0 auto; align-items: stretch; }
+    @media (min-width: 860px) { .buy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 859px) { .buy-card { order: -1; } } /* phone: the pay form leads */
+    .buy-panel h2 { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 6px; }
+    .panel-sub { color: var(--ink-soft); }
+    .buy-panel .checks { margin: 12px 0 20px; }
+    .buy-panel .points { border-top: 1px solid var(--line); padding-top: 20px; }
+    .price { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+    .price-note { margin: 8px 0 20px; padding-bottom: 20px; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+    #uhNote { margin-bottom: 16px; }
+    label .opt { font-weight: 400; color: var(--ink-soft); }
+    #payBtn { margin-top: 6px; }
+    #payBtn:disabled { background: var(--well); border-color: var(--line-control); color: var(--ink-soft); cursor: not-allowed; }
+    #payBtn:disabled::before { content: ""; width: 16px; height: 16px; flex: none; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #err:not(:empty) { display: flex; gap: 10px; margin-top: 12px; padding: 12px 14px; background: var(--bad-tint); border: 1px solid var(--bad); border-radius: var(--r-card); line-height: 1.5; overflow-wrap: anywhere; }
+    #err:not(:empty)::before { content: "!"; display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; flex: none; border-radius: 50%; background: var(--bad); color: var(--white); font-weight: 700; font-size: 14px; }
+    .after-pay { margin-top: 16px; }
+    .after-pay a, .trust a { overflow-wrap: anywhere; }
+    .after-pay a { padding-block: 14px; }
+    .trust { margin-top: 12px; }
+    .page .disclaimer { max-width: 920px; }
+    .trust a { display: inline-flex; align-items: center; min-height: 44px; }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Langkau ke kandungan</a>
   <!-- SVG symbol sprite -->
   <svg style="display:none" aria-hidden="true">
-    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.8 4.6 4.6L19.4 7"/></symbol>
     <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   </svg>
 
-  <!-- Nav -->
   <nav aria-label="Navigasi utama">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="icon128.png" alt="" aria-hidden="true" width="28" height="28">PBD <span>Helper</span></a>
-      <a class="nav-back" href="/">&larr; Laman utama</a>
+      <a href="/" class="nav-logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="36" height="36">PBD Helper</a>
+      <a href="/" class="nav-back">Laman utama</a>
     </div>
   </nav>
 
   <main class="page" id="main">
     <div class="container">
       <div class="buy-head">
-        <p class="sh-label">Naik taraf</p>
         <h1 class="sh-title">Buka PBD Helper Pro</h1>
-        <p class="sh-sub">Isi PBD untuk semua kelas tanpa had — bayar sekali, terikat pada akaun MOEIS anda. Bukan langganan.</p>
+        <p class="sh-sub">Isi PBD untuk semua kelas tanpa had — bayar sekali, terikat pada akaun SPPB anda. Bukan langganan.</p>
       </div>
-
 
       <div class="buy-grid">
         <!-- Benefits panel -->
-        <div class="buy-panel">
-          <span class="pop-badge">Pro</span>
+        <div class="box buy-panel">
           <h2>Semua kelas, satu bayaran</h2>
-          <p class="panel-sub">Mula percuma dengan 1 kelas-subjek. Naik taraf ke Pro untuk buka semuanya.</p>
-          <ul class="panel-list">
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Semua ciri Percuma &mdash; ulasan fleksibel &amp; lindungi kerja sedia ada</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Tanpa had kelas-subjek</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Excel pukal (semua kelas sekali gus) + Markah UASA</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> RM59 sekali bayar (bukan langganan)</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg> Terikat pada akaun MOEIS, boleh tukar peranti</li>
+          <p class="panel-sub">Mula percuma dengan 1 kelas&ndash;mata pelajaran. Naik taraf ke Pro untuk buka semuanya.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Semua ciri Percuma &mdash; ulasan fleksibel &amp; lindungi kerja sedia ada</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Tanpa had kelas&ndash;mata pelajaran</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Excel pukal (semua kelas sekali gus) + Markah UASA</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>RM59 sekali bayar (bukan langganan)</span></li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg><span>Terikat pada akaun SPPB, boleh tukar peranti</span></li>
           </ul>
-          <div class="panel-trust">
-            <div class="panel-trust-item">
+          <ul class="points">
+            <li>
               <svg aria-hidden="true" focusable="false"><use href="#icon-shield"/></svg>
               <div>
                 <strong>Selamat untuk kelas anda</strong>
-                <small>Hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar — tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Kelas anda tidak akan dikunci; semua data murid kekal dalam SPPB.</small>
+                <p>Hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar — tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Kelas anda tidak akan dikunci; semua data murid kekal dalam SPPB.</p>
               </div>
-            </div>
-            <div class="panel-trust-item">
+            </li>
+            <li>
               <svg aria-hidden="true" focusable="false"><use href="#icon-lock"/></svg>
               <div>
                 <strong>Privasi murid dijaga</strong>
-                <small>Tiada nama atau IC murid dikeluarkan dari peranti. Pelayan lesen hanya menerima cincangan (hash) SHA-256 tanpa nama serta id peranti.</small>
+                <p>Tiada nama atau No. KP murid dikeluarkan dari peranti. Pelayan lesen menerima cincangan (hash) SHA-256 tanpa nama, ID kelas, ID peranti, kunci lesen dan versi extension.</p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
 
         <!-- Form card -->
-        <div class="buy-card">
-          <div class="price-row">
-            <span class="price">RM59</span>
-          </div>
-          <p class="price-note">Sekali bayar &mdash; bukan langganan. Terikat pada akaun MOEIS anda.</p>
+        <div class="box pick buy-card">
+          <p class="price">RM59</p>
+          <p class="price-note">Sekali bayar &mdash; bukan langganan. Terikat pada akaun SPPB anda.</p>
 
-          <hr>
-
-          <p class="uh-note" id="uhNote" hidden>Pro akan diaktifkan terus pada akaun MOEIS yang sedang log masuk dalam panel anda selepas bayar. Bukan akaun anda sendiri (PC kongsi)? Buka pbd.davinhub.com/beli tanpa pautan ini.</p>
+          <p class="notice" id="uhNote" hidden>Pro akan diaktifkan terus pada akaun SPPB yang sedang log masuk dalam panel anda selepas bayar. Bukan akaun anda sendiri (PC kongsi)? Buka pbd.davinhub.com/beli tanpa pautan ini.</p>
           <form id="buyForm">
-            <div class="field">
-              <label for="email">Emel <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" placeholder="cikgu@sekolah.edu.my" required autocomplete="email">
+            <div class="form-field">
+              <label for="email"><span class="nb">E-mel</span> <span aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="email" name="email" placeholder="cikgu@sekolah.edu.my" required autocomplete="email">
             </div>
-            <div class="field">
+            <div class="form-field">
               <label for="name">Nama <span class="opt">(pilihan)</span></label>
-              <input type="text" id="name" name="name" placeholder="Nama guru" autocomplete="name">
+              <input class="input" type="text" id="name" name="name" placeholder="Nama guru" autocomplete="name">
             </div>
 
-            <button class="btn-pay" id="payBtn" type="submit">Bayar RM59 dengan Billplz</button>
+            <button class="btn-teal btn-wide" id="payBtn" type="submit">Bayar RM59 dengan Billplz</button>
             <p id="err" role="alert" aria-live="polite"></p>
           </form>
 
-          <p style="font-size:0.86rem;color:var(--muted);text-align:center;margin-top:14px;line-height:1.55">Kunci lesen sampai ke emel anda serta-merta selepas pembayaran disahkan, terus aktifkan dalam panel. Ada masalah aktivasi? Emel <a href="mailto:hi@davinhub.com">hi@davinhub.com</a>, saya balas peribadi.</p>
-          <p class="trust">Pembayaran diproses oleh Billplz (FPX).<br>Resit dikeluarkan oleh EDUHELPER RESOURCES.<br><a href="/terma">Terma jualan &amp; bayaran balik</a></p>
+          <p class="fine after-pay">Kunci lesen sampai ke <span class="nb">e-mel</span> anda serta-merta selepas pembayaran disahkan, terus aktifkan dalam panel. Ada masalah pengaktifan? <span class="nb">E-mel</span> <a href="mailto:hi@davinhub.com">hi@davinhub.com</a>, saya balas peribadi.</p>
+          <p class="fine trust">Pembayaran diproses oleh Billplz (FPX).<br>Resit dikeluarkan oleh EDUHELPER RESOURCES.<br><a href="/terma">Terma jualan &amp; bayaran balik</a></p>
         </div>
       </div>
 
       <p class="disclaimer">
-        PBD Helper ialah alat bantuan pihak ketiga yang dibina secara bebas. Ia TIDAK berafiliasi, ditaja, atau disahkan oleh Kementerian Pendidikan Malaysia (KPM/MOE) atau sistem SPPB. Selepas bayar, anda terima kunci lesen bermula dengan <strong>PBDH-</strong> beserta emel &mdash; dalam panel extension, di bahagian bawah skrin Rumah, tekan &ldquo;Sudah beli? Aktifkan kunci&rdquo;, tampal kunci itu dan klik &ldquo;Aktifkan&rdquo;.
+        PBD Helper ialah alat bantuan pihak ketiga yang dibina secara bebas. Ia TIDAK berafiliasi, ditaja, atau disahkan oleh Kementerian Pendidikan Malaysia (KPM/MOE) atau sistem SPPB. Selepas bayar, anda terima kunci lesen bermula dengan <strong>PBDH-</strong> melalui <span class="nb">e-mel</span> &mdash; dalam panel extension, di bahagian bawah skrin Rumah, tekan &ldquo;Sudah beli? Aktifkan kunci&rdquo;, tampal kunci itu dan tekan &ldquo;Aktifkan&rdquo;.
       </p>
     </div>
   </main>
 
-  <!-- Footer (matches index.html) -->
   <footer>
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="logo"><img src="icon128.png" alt="" aria-hidden="true" width="26" height="26">PBD <span>Helper</span></div>
-          <p>Isi skor PBD di SPPB dengan pantas, untuk guru-guru di seluruh Malaysia.</p>
+          <div class="logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="32" height="32">PBD Helper</div>
+          <p>Isi skor PBD di SPPB dengan pantas, untuk <span class="nb">guru-guru</span> di seluruh Malaysia.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
@@ -237,7 +185,7 @@
             <h3>Lain-lain</h3>
             <a href="/privacy">Privasi</a>
             <a href="/terma">Terma</a>
-            <a href="mailto:hi@davinhub.com">Emel</a>
+            <a href="mailto:hi@davinhub.com"><span class="nb">E-mel</span></a>
           </div>
         </div>
       </div>
@@ -245,6 +193,7 @@
         PBD Helper ialah alat bantuan pihak ketiga yang dibina secara bebas. Ia TIDAK berafiliasi, ditaja, atau disahkan oleh Kementerian Pendidikan Malaysia (KPM/MOE) atau sistem SPPB. PBD Helper hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar dan tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Semua data murid kekal dalam SPPB.
       </p>
       <div class="footer-bottom">
+        <p class="footer-other">Alat lain: <a href="https://pajsk.davinhub.com/">PAJSK Helper</a> &middot; <a href="https://smis.davinhub.com/">SMIS Helper</a></p>
         <p>&copy; 2026 PBD Helper.</p>
         <a href="/privacy">Dasar Privasi</a>
       </div>

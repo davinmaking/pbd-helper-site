@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="icon128.png">
+  <link rel="icon" type="image/png" href="/favicon.png?v=20261224">
+  <link rel="apple-touch-icon" href="/icon128.png?v=20261224">
   <title>Dasar Privasi — PBD Helper</title>
   <meta name="description" content="Dasar privasi PBD Helper Chrome Extension. Tiada data murid dikumpul, tiada cookies penjejak, tiada analitik pihak ketiga. Data murid kekal dalam SPPB.">
   <link rel="canonical" href="https://pbd.davinhub.com/privacy">
@@ -14,17 +14,16 @@
   <meta property="og:url" content="https://pbd.davinhub.com/privacy">
   <meta property="og:locale" content="ms_MY">
   <meta property="og:site_name" content="PBD Helper">
-  <meta property="og:image" content="https://pbd.davinhub.com/og-image-v14.png">
+  <meta property="og:image" content="https://pbd.davinhub.com/og-image-v15.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dasar Privasi — PBD Helper">
   <meta name="twitter:description" content="Dasar privasi PBD Helper Chrome Extension. Tiada data murid dikumpul, tiada cookies penjejak, tiada analitik pihak ketiga. Data murid kekal dalam SPPB.">
-  <meta name="twitter:image" content="https://pbd.davinhub.com/og-image-v14.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/site.css?v=20260902b">
+  <meta name="twitter:image" content="https://pbd.davinhub.com/og-image-v15.png">
+  <link rel="preload" href="/fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css?v=20261224">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +40,7 @@
         "name": "Dasar Privasi PBD Helper",
         "url": "https://pbd.davinhub.com/privacy",
         "inLanguage": "ms-MY",
-        "dateModified": "2026-10-20",
+        "dateModified": "2026-12-24",
         "isPartOf": { "@type": "WebSite", "name": "PBD Helper", "url": "https://pbd.davinhub.com/" },
         "about": { "@type": "SoftwareApplication", "name": "PBD Helper", "url": "https://pbd.davinhub.com/" }
       }
@@ -49,19 +48,11 @@
   }
   </script>
   <style>
-
-    /* Article */
-    .page-main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; line-height: 1.75; }
-    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--teal); }
-    h2 { font-size: 1.2rem; font-weight: 700; margin: 30px 0 10px; color: var(--teal); }
-    .page-main p, .page-main li { font-size: 0.95rem; color: var(--ink); margin-bottom: 8px; }
-    .page-main ul { padding-left: 22px; margin-bottom: 8px; }
-    .page-main a { color: var(--teal); }
-    .page-main a:hover { text-decoration: underline; }
-    .updated { font-size: 0.82rem; color: var(--muted); margin-bottom: 26px; }
-    .lede { background: var(--teal-tint); border: 1px solid #cfe3dc; border-radius: 12px; padding: 16px 18px; font-size: 0.95rem; color: var(--teal-deep); margin-bottom: 8px; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--n-100); padding: 1px 6px; border-radius: 5px; color: var(--n-900); }
-
+    h1.sh-title { margin-bottom: 8px; }
+    .page-main h2 { font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; margin: 32px 0 10px; }
+    .page-main p, .page-main li { margin-bottom: 8px; }
+    .page-main ul { padding-left: 22px; }
+    .page-main a { color: var(--teal-deep); text-underline-offset: 4px; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -69,20 +60,21 @@
   <!-- Nav -->
   <nav aria-label="Navigasi utama">
     <div class="nav-inner">
-      <a href="/" class="nav-logo"><img src="icon128.png" alt="" aria-hidden="true" width="28" height="28">PBD <span>Helper</span></a>
-      <a href="/" class="nav-back">&larr; Laman utama</a>
+      <a href="/" class="nav-logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="36" height="36">PBD Helper</a>
+      <a href="/" class="nav-back">Laman utama</a>
     </div>
   </nav>
 
   <main class="page-main" id="main">
-  <h1>Dasar Privasi / Privacy Policy</h1>
-  <p class="updated">Kemaskini terakhir: 20 Oktober 2026</p>
+  <h1 class="sh-title">Dasar Privasi / Privacy Policy</h1>
+  <p class="updated">Kemas kini terakhir: 24 Disember 2026</p>
 
-  <p class="lede"><strong>Ringkasnya:</strong> PBD Helper <strong>tidak mengumpul data murid</strong>. Nama,
+  <p class="notice"><strong>Ringkasnya:</strong> PBD Helper <strong>tidak mengumpul data murid</strong>. Nama,
   No. KP, Tahap Penguasaan dan markah UASA murid hanya dibaca dari dan ditulis semula ke SPPB
   (moeissppb.moe.gov.my), iaitu sistem yang anda sudah log masuk. Data murid tidak pernah dihantar ke
-  pelayan kami. Tiada analitik pihak ketiga, tiada penjualan data. (Satu pengesahan lesen tanpa nama dihantar
-  semasa anda mengisi keputusan PBD; lihat Seksyen 4. Pembelian lesen di laman web ini diterangkan di Seksyen 5.)</p>
+  pelayan kami. Tiada analitik pihak ketiga, tiada penjualan data. (Semakan lesen tanpa nama dihantar
+  apabila anda membuka panel, mengaktifkan kunci atau mengisi keputusan PBD; lihat Seksyen 4. Pembelian lesen di laman web ini diterangkan di Seksyen 5. Jika anda sendiri
+  memilih untuk menghantar laporan masalah, Seksyen 4 menerangkan isinya.)</p>
 
   <h2>1. Pengenalan</h2>
   <p>PBD Helper ("Extension") ialah Chrome Extension yang membantu guru mengisi skor PBD
@@ -95,7 +87,7 @@
   SPPB yang anda buka, dan menulis skor serta markah semula ke SPPB melalui butang &ldquo;Simpan&rdquo; sistem itu sendiri.
   Semua data murid ini bergerak hanya antara pelayar anda dan moeissppb.moe.gov.my; ia
   <strong>tidak dihantar, disimpan, atau dikongsi</strong> ke mana-mana pelayan PBD Helper.</p>
-  <p>Jika anda menggunakan ciri Excel Pukal, fail Excel diproses sepenuhnya secara tempatan dalam
+  <p>Jika anda menggunakan ciri Excel pukal, fail Excel diproses sepenuhnya secara tempatan dalam
   pelayar anda; ia tidak dimuat naik ke mana-mana pelayan.</p>
   <p>Jika anda menggunakan ciri Cetakan Laporan, data laporan kelas (nama, No. KP, TP, ulasan)
   dibaca dari halaman Laporan SPPB anda dan dipegang <strong>hanya dalam memori pelayar</strong>
@@ -104,7 +96,7 @@
   Cetakan/PDF yang anda jana kekal pada peranti anda.</p>
   <p>Untuk mengesan masalah, panel juga menulis satu <strong>log langkah tanpa nama</strong> ke dalam
   memori sesi yang sama (<code>chrome.storage.session</code>) apabila ia membaca senarai kelas anda &mdash;
-  hanya nama langkah dan kod ralat, tiada nama atau No. KP murid. Ia turut hilang apabila pelayar ditutup
+  nama langkah, alamat halaman tab, bilangan kelas dan kod ralat, tiada nama atau No. KP murid. Ia turut hilang apabila pelayar ditutup
   dan tidak pernah dihantar ke mana-mana pelayan.</p>
   <p>Mulai v1.3, apa yang anda tetapkan dalam skrin <strong>Isi PBD</strong> (TP dan nilai yang anda taip
   sendiri) juga disimpan sebagai <strong>draf sementara</strong> dalam memori sesi yang sama supaya ia tidak
@@ -118,10 +110,11 @@
   <ul>
     <li><strong>Status lesen:</strong> Kunci lesen (jika dimasukkan) dan satu ID peranti yang dijana
     secara rawak. Ini digunakan untuk pengesahan lesen semasa anda mengisi keputusan PBD (lihat Seksyen 4).</li>
+    <li><strong>Keputusan Pro terakhir:</strong> Jika akaun anda Pro, ID pengguna SPPB anda, jawapan &ldquo;Pro&rdquo;
+    dan masa semakan itu. ID ini kekal pada peranti anda dan rekod itu hanya diguna selama 7 hari (lihat Seksyen 4).</li>
     <li><strong>Perpustakaan ulasan &amp; intervensi:</strong> Senarai ulasan boleh guna semula yang
     anda simpan untuk ciri Ulasan Guru Kelas, dan ayat intervensi yang anda taip sendiri dalam panel.</li>
-    <li><strong>Tetapan panel:</strong> Kemajuan Mod Panduan (langkah 1&ndash;4, pada pemasangan pertama)
-    dan sama ada lajur Kemahiran dibuka atau ditutup.</li>
+    <li><strong>Tetapan panel:</strong> Sama ada paparan Kemahiran dibuka atau ditutup.</li>
     <li><strong>Rekod kelas yang telah diisi:</strong> Senarai <em>nombor rujukan kelas</em> (id
     kelas&ndash;mata pelajaran dalam SPPB) yang pernah diisi melalui panel, serta &mdash; untuk pengguna
     percuma &mdash; nama kelas percuma anda supaya panel boleh menamakannya. Tiada nama atau No. KP murid.</li>
@@ -134,18 +127,22 @@
   <p>Tiada data murid disimpan dalam storan tempatan.</p>
 
   <h2>4. Data Yang Dihantar ke Pelayan Kami</h2>
-  <p>Extension menghubungi pelayan kami (<code>davinhub-api.davin-making.workers.dev</code>) untuk tiga
-  perkara. Ketiga-tiganya <strong>tidak melibatkan data murid</strong>:</p>
+  <p>Extension menghubungi pelayan kami (<code>davinhub-api.davin-making.workers.dev</code>) untuk empat
+  perkara. Tiada satu pun direka untuk menghantar <strong>nama atau No. KP murid</strong>:</p>
   <ul>
-    <li><strong>Lapor Masalah (pilihan):</strong> Apabila anda memilih untuk menghantar laporan,
-    Extension menghantar nota yang anda taip, satu kontak pilihan (emel/Telegram) yang anda boleh
+    <li><strong>Lapor masalah (pilihan):</strong> Apabila anda memilih untuk menghantar laporan,
+    Extension menghantar nota yang anda taip, satu kontak pilihan (<span class="nb">e-mel</span>/Telegram) yang anda boleh
     tambah supaya kami boleh balas, versi Extension, pelan (Percuma/Pro), penanda produk
-    ("PBD Helper"), dan jenis pelayar (user agent). Sebarang nombor KP 12 digit dalam nota ditapis
-    secara automatik, dan dialog memberi amaran supaya anda tidak menulis nama atau No. KP murid.
-    Tiada rekod murid dikumpul. Laporan ini juga mencetuskan satu pemberitahuan kepada pembangun
-    melalui Telegram (kandungan sama), semata-mata untuk membantu kami membaiki masalah. Laporan
-    yang dihantar disimpan selama yang perlu untuk menyelesaikan isu, dan boleh dipadam atas
-    permintaan. Tiada apa-apa dihantar melainkan anda memilih untuk menghantarnya.</li>
+    ("PBD Helper"), jenis pelayar (user agent), dan rekod proses terakhir (jika ada): jenis proses,
+    masa, bilangan, kod ralat serta ayat hasil dan amaran. Ayat itu boleh menyebut nama kelas, mata
+    pelajaran, atau apa yang tertulis dalam sel fail Excel anda (contohnya TP atau markah). PBD Helper
+    tidak menambah nama murid ke dalamnya. Nombor yang berbentuk No. KP disamarkan secara automatik
+    dalam nota dan rekod itu; nombor pengenalan dalam bentuk lain tidak disamarkan. Dialog memberi
+    amaran supaya anda tidak menulis nama atau No. KP murid dalam nota. Laporan ini juga
+    mencetuskan satu pemberitahuan kepada pembangun melalui Telegram (kandungan sama), semata-mata
+    untuk membantu kami membaiki masalah. Laporan yang dihantar disimpan selama yang perlu untuk
+    menyelesaikan isu, dan boleh dipadam atas permintaan. Tiada apa-apa dihantar melainkan anda
+    memilih untuk menghantarnya.</li>
     <li><strong>Pengesahan lesen (semasa mengisi keputusan PBD):</strong> Untuk menyokong pelan Pro,
     setiap kali anda menekan &ldquo;Tulis&rdquo; bagi keputusan PBD (Tahap Penguasaan sesuatu
     kelas&ndash;mata pelajaran), Extension bertanya pelayan lesen kami sama ada kelas itu dibenarkan.
@@ -156,6 +153,9 @@
     lesen yang sah. Jika anda membuka halaman belian dari dalam panel (sejak v1.4.3), pautan itu membawa hash
     yang sama supaya Pro diaktifkan terus pada akaun anda selepas bayar; hash itu disimpan bersama rekod pesanan
     dan lesen anda. Pautan belian dari laman web atau telefon tidak membawa hash.</li>
+    <li><strong>Pengaktifan kunci (hanya apabila anda menekan &ldquo;Aktifkan&rdquo;):</strong> Extension menghantar
+    kunci lesen yang anda tampal, ID peranti rawak yang sama, penanda produk serta versi Extension untuk memastikan kunci itu sah.
+    Tiada nama atau No. KP murid.</li>
     <li><strong>Semakan status lesen (baca sahaja):</strong> Apabila anda membuka panel atau bertukar
     tab SPPB, Extension menyemak pelayan lesen kami untuk mengetahui pelan anda (percuma atau Pro)
     dan memaparkannya di skrin Rumah panel. Ia menghantar hash SHA-256 <strong>tanpa nama</strong> yang sama bagi ID
@@ -170,8 +170,8 @@
 
   <h2>5. Pembelian Lesen Pro (laman web)</h2>
   <p>Pembelian dibuat di laman web <a href="/beli">pbd.davinhub.com/beli</a>, bukan di dalam Extension.
-  Semasa membeli, anda memberikan <strong>alamat emel</strong> (wajib) dan <strong>nama</strong> (pilihan).
-  Emel digunakan untuk menghantar kunci lesen dan resit, dan disimpan bersama rekod lesen anda di pelayan kami
+  Semasa membeli, anda memberikan <strong>alamat <span class="nb">e-mel</span></strong> (wajib) dan <strong>nama</strong> (pilihan).
+  <span class="nb">E-mel</span> digunakan untuk menghantar kunci lesen dan resit, dan disimpan bersama rekod lesen anda di pelayan kami
   supaya kunci boleh dihantar semula atau rekod dipadam atas permintaan (lihat Seksyen 9). Pembayaran diproses
   oleh <strong>Billplz</strong> (FPX): butiran bank anda dimasukkan di halaman Billplz dan tidak pernah sampai
   ke pelayan kami. Resit dikeluarkan oleh EDUHELPER RESOURCES.</p>
@@ -183,7 +183,9 @@
   <h2>6. Data Yang TIDAK Dikumpul</h2>
   <ul>
     <li>Kami <strong>tidak</strong> mengumpul atau menyimpan data murid (nama, No. KP, Tahap
-    Penguasaan, markah UASA, ulasan) di mana-mana pelayan.</li>
+    Penguasaan, markah UASA, ulasan) di mana-mana pelayan. Pengecualian yang mungkin ialah apa yang
+    tertulis dalam fail Excel anda dan disebut dalam rekod proses pada laporan yang anda sendiri pilih untuk
+    hantar (Seksyen 4).</li>
     <li>Kami <strong>tidak</strong> menggunakan cookies penjejak atau analitik pihak ketiga (satu-satunya kiraan ialah lawatan halaman laman web tanpa identiti, Seksyen 5).</li>
     <li>Kami <strong>tidak</strong> menjual atau memindahkan data pengguna kepada pihak ketiga.</li>
   </ul>
@@ -200,12 +202,13 @@
     sahaja: ia hanya menambah kad itu sendiri dan tiada yang lain, tidak membaca data halaman,
     tidak mengubah data laporan, dan tidak menghantar apa-apa. Skrip
     hanya berjalan pada moeissppb.moe.gov.my.</li>
-    <li><strong>storage:</strong> Untuk menyimpan status lesen (kunci + ID peranti) pada peranti
-    anda. Tiada data murid disimpan.</li>
+    <li><strong>storage:</strong> Untuk menyimpan perkara dalam Seksyen 3 pada peranti anda (status lesen, ayat ulasan dan
+    intervensi anda, tetapan dan rekod kelas), serta draf dan data cetakan dalam memori sesi (Seksyen 2). Tiada nama atau No. KP murid
+    ditulis ke storan kekal.</li>
     <li><strong>host (moeissppb.moe.gov.my):</strong> Untuk membaca senarai kelas anda sendiri dan
     menyimpan skor, dalam aplikasi SPPB yang anda sudah log masuk.</li>
     <li><strong>host (davinhub-api.davin-making.workers.dev):</strong> Untuk pengesahan lesen (setiap
-    kali mengisi), semakan status lesen (baca sahaja), dan ciri pilihan &ldquo;Lapor Masalah&rdquo; sahaja.
+    kali mengisi), pengaktifan kunci, semakan status lesen (baca sahaja), dan ciri pilihan &ldquo;Lapor masalah&rdquo; sahaja.
     Lihat Seksyen 4.</li>
   </ul>
 
@@ -215,17 +218,17 @@
 
   <h2>9. Hak Pengguna</h2>
   <ul>
-    <li>Memadam Extension akan mengosongkan semua data tempatan (status lesen) serta-merta.</li>
+    <li>Memadam Extension akan mengosongkan semua data tempatan (status lesen, ayat anda, tetapan dan rekod kelas) serta-merta.</li>
     <li>Anda boleh menghubungi kami untuk memadam rekod lesen anda (jika ada).</li>
   </ul>
 
   <h2>10. Hubungi Kami</h2>
   <p>Untuk sebarang pertanyaan mengenai dasar privasi ini:</p>
-  <p>Emel: <a href="mailto:hi@davinhub.com">hi@davinhub.com</a></p>
+  <p><span class="nb">E-mel</span>: <a href="mailto:hi@davinhub.com">hi@davinhub.com</a></p>
 
   <h2>11. Perubahan Dasar</h2>
-  <p>Dasar privasi ini mungkin dikemaskini dari semasa ke semasa. Perubahan akan diumumkan melalui
-  kemaskini Extension dan di halaman ini.</p>
+  <p>Dasar privasi ini mungkin dikemas kini dari semasa ke semasa. Perubahan akan diumumkan melalui
+  kemas kini Extension dan di halaman ini.</p>
   </main>
 
   <!-- Footer -->
@@ -233,8 +236,8 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <div class="logo"><img src="icon128.png" alt="" aria-hidden="true" width="26" height="26">PBD <span>Helper</span></div>
-          <p>Isi skor PBD di SPPB dengan pantas, untuk guru-guru di seluruh Malaysia.</p>
+          <div class="logo"><img src="/icon128.png?v=20261224" alt="" aria-hidden="true" width="32" height="32">PBD Helper</div>
+          <p>Isi skor PBD di SPPB dengan pantas, untuk <span class="nb">guru-guru</span> di seluruh Malaysia.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
@@ -248,7 +251,7 @@
             <h3>Lain-lain</h3>
             <a href="/privacy">Privasi</a>
             <a href="/terma">Terma</a>
-            <a href="mailto:hi@davinhub.com">Emel</a>
+            <a href="mailto:hi@davinhub.com"><span class="nb">E-mel</span></a>
           </div>
         </div>
       </div>
@@ -256,6 +259,7 @@
         PBD Helper ialah alat bantuan pihak ketiga yang dibina secara bebas. Ia TIDAK berafiliasi, ditaja, atau disahkan oleh Kementerian Pendidikan Malaysia (KPM/MOE) atau sistem SPPB. PBD Helper hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar dan tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Semua data murid kekal dalam SPPB.
       </p>
       <div class="footer-bottom">
+        <p class="footer-other">Alat lain: <a href="https://pajsk.davinhub.com/">PAJSK Helper</a> &middot; <a href="https://smis.davinhub.com/">SMIS Helper</a></p>
         <p>&copy; 2026 PBD Helper.</p>
         <a href="/privacy">Dasar Privasi</a>
       </div>
