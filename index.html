@@ -199,7 +199,7 @@
     @media (min-width: 900px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr) 368px; grid-template-rows: auto 1fr; gap: 32px 40px; align-items: start; }
       .hero h1 { font-size: 4.5vw; }
-      .pair { grid-column: 2; grid-row: 1 / 3; }
+      .pair-wrap { grid-column: 2; grid-row: 1 / 3; }
     }
     @media (min-width: 1200px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 48px; }
@@ -260,12 +260,23 @@
     .pan-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 16px; background: var(--white); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
     .pan-foot strong { margin-right: auto; color: var(--ink); }
     .pan-foot span { text-decoration: underline; text-decoration-color: var(--line-control); text-underline-offset: 3px; }
-    @media (max-width: 359px) { .pan-foot { display: none; } .pan-line, .pan-line span { gap: 3px; } .pan-sheet { padding-inline: 10px; } .pair .pan-line svg, .pan-line b { width: 18px; height: 18px; } }
+    @media (max-width: 359px) { .pan-foot { display: none; } .pan-soft { min-height: 40px; } .pan-line, .pan-line span { gap: 3px; } .pan-sheet { padding-inline: 10px; } .pair .pan-line svg, .pan-line b { width: 18px; height: 18px; } }
     @media (min-width: 640px) and (max-width: 899px), (min-width: 1200px) {
       .pair { grid-template-columns: minmax(0, 1fr) 352px; }
       .pair-host { display: block; border-right: 1px solid var(--line-strong); }
     }
     @media (min-width: 1200px) and (max-width: 1379px) { .pair :is(th, td):nth-child(3) { display: none; } .pair :is(th, td):nth-child(2) { padding-right: 16px; } }
+
+    /* The drawing plays once, with the words of the real panel: write, then the result. Under reduced motion it stays the still picture above. */
+    .pair-wrap { min-width: 0; }
+    .pair-again { display: block; min-height: 44px; margin: 4px 0 0 auto; padding: 0 4px; background: none; border: 0; color: var(--teal-deep); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .pair-again:not(.show) { visibility: hidden; }  /* keeps its place, so nothing below jumps */
+    .pair td, .pan-rows > div { transition: background-color .25s; }
+    .pan-meter i { transition: width .5s ease-out; }
+    .pair .fresh { animation: demo-in .3s ease-out; }
+    .pair .turn svg { animation: demo-turn .9s linear infinite; }
+    @keyframes demo-in { from { opacity: 0; transform: translateY(4px); } }
+    @keyframes demo-turn { to { transform: rotate(360deg); } }
 
     /* Features: text beside a picture, sides alternate */
     .feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; padding: 40px 0; }
@@ -387,7 +398,8 @@
       </div>
 
       <!-- A drawing of the panel in plain HTML: fictional pupils, no pupil number, nothing in it can be pressed. -->
-      <div class="pair" role="img" aria-label="Contoh: tab SPPB di sebelah kiri dan panel PBD Helper di sebelah kanan. Panel sedang menulis ke SPPB: dua murid ditulis, seorang sedang ditulis dan tiga murid menunggu.">
+      <div class="pair-wrap">
+      <div class="pair" id="demo" role="img" aria-label="Contoh: tab SPPB di sebelah kiri dan panel PBD Helper di sebelah kanan. Panel sedang menulis ke SPPB: dua murid ditulis, seorang sedang ditulis dan tiga murid menunggu.">
         <div class="pair-host">
           <div class="pair-cap">Tab SPPB</div>
           <div class="host-head"><strong>Keputusan</strong><span>5 CONTOH &middot; BAHASA MELAYU</span></div>
@@ -411,6 +423,8 @@
           <div class="pan-dock"><span>Berhenti selepas murid ini</span></div>
           <div class="pan-foot"><strong>Bukan alat rasmi.</strong><span>Lapor masalah</span><span>Panduan &nearr;</span></div>
         </div>
+      </div>
+      <button type="button" class="pair-again" id="demoAgain">Main semula</button>
       </div>
 
       <div class="hero-limits">
@@ -755,6 +769,61 @@
         b.setAttribute("aria-expanded", String(b.closest(".faq-item").classList.contains("open")));
       });
     });
+  </script>
+  <script>
+    // The drawing in the hero plays once, under 5 seconds, when it is in view. No library, no request, nothing under reduced motion.
+    (function() {
+      var demo = document.getElementById("demo"), again = document.getElementById("demoAgain");
+      if (!demo || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var first = demo.innerHTML, timers = [];
+      var TP = { 4: ["5", "Sangat tinggi"], 5: ["4", "Tinggi"], 6: ["3", "Sederhana"], 7: ["4", "Tinggi"] };
+      var q = function(sel) { return demo.querySelector(sel); };
+      var at = function(ms, fn) { timers.push(setTimeout(fn, ms)); };
+      function set(el, text) { el.textContent = text; el.classList.remove("fresh"); void el.offsetWidth; el.classList.add("fresh"); }
+      function state(row, kind, icon, text) {
+        var el = demo.querySelectorAll(".pan-rows > div")[row].lastElementChild;
+        el.className = "state " + kind + (icon === "busy" ? " turn" : " fresh");
+        el.innerHTML = '<svg aria-hidden="true" focusable="false"><use href="#icon-' + icon + '"/></svg>' + text;
+      }
+      function writing(n) {          // n = row in the panel, 2 to 5; the same pupil is row n + 2 in SPPB
+        state(n, "is-busy", "busy", "Menulis\u2026");
+        q(".pan-nums strong").textContent = n + 1;
+        q(".pan-nums span").textContent = "kira-kira " + [70, 50, 30, 10][n - 2] + " saat lagi";
+        q(".pan-now strong").textContent = demo.querySelectorAll(".pan-rows > div")[n].firstElementChild.textContent;
+        q(".pan-meter i").style.width = (n + 1) / 6 * 100 + "%";
+        var tr = demo.querySelectorAll("tbody tr");
+        tr.forEach(function(r, i) { r.classList.toggle("now", i === n + 2); });
+      }
+      function written(n) {
+        state(n, "is-busy", "check", "Ditulis");
+        var td = demo.querySelectorAll("tbody tr")[n + 2].children;
+        set(td[1], TP[n + 2][0]); set(td[2], TP[n + 2][1]);
+      }
+      function saved() {
+        for (var i = 0; i < 6; i++) state(i, "is-ok", "done", "Tersimpan");
+        var line = q(".pan-line").children, tick = '<svg aria-hidden="true" focusable="false"><use href="#icon-done"/></svg>';
+        line[4].className = ""; line[4].innerHTML = tick + "Tulis";
+        line[5].className = ""; line[6].className = "now"; line[6].innerHTML = tick + "Selesai";
+        set(q(".pan-title"), "Selesai"); set(q(".pan-soft"), "6 daripada 6 tersimpan dan dibaca semula");
+        q(".pan-nums span").textContent = ""; q(".pan-now").textContent = "\u00a0";
+        q(".pan-dock span").textContent = "Kembali ke senarai murid";
+        demo.querySelectorAll("tbody tr.now").forEach(function(r) { r.classList.remove("now"); });
+        again.classList.add("show");
+      }
+      function play() {
+        timers.forEach(clearTimeout); timers = []; demo.innerHTML = first; again.classList.remove("show");
+        writing(2);
+        for (var n = 2; n < 6; n++) (function(n) {
+          at((n - 1) * 800, function() { written(n); if (n < 5) writing(n + 1); });
+        })(n);
+        at(4200, saved);
+      }
+      again.addEventListener("click", function() { play(); });
+      var io = new IntersectionObserver(function(e) {
+        if (e[0].isIntersecting) { io.disconnect(); at(500, play); }
+      }, { threshold: 0.4 });
+      io.observe(demo);
+    })();
   </script>
   <script>
     /* Fire-and-forget pageview beacon -> davinhub /api/stats/hit.
