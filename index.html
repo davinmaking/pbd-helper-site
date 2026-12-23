@@ -736,6 +736,13 @@
       });
     });
 
+    document.addEventListener("keydown", function(e) {
+      if (e.key !== "Escape" || !mobileMenu.classList.contains("open")) return;
+      mobileMenu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+      burger.focus();
+    });
+
     // Demo video facade — inject youtube-nocookie iframe only on click.
     var ytPlay = document.getElementById("ytDemoPlay");
     if (ytPlay) {

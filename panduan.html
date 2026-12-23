@@ -283,6 +283,7 @@
     @media (min-width: 1024px) { .toc-fab { display: none; } }
 
     /* List of contents from the bottom of a phone */
+    html { scrollbar-gutter: stable; } /* the open sheet hides the scrollbar; without this the text reflows and the jump lands wrong */
     .toc-sheet { position: fixed; inset: 0; z-index: 70; pointer-events: none; visibility: hidden; transition: visibility 0s linear .3s; }
     .toc-sheet.is-open { pointer-events: auto; visibility: visible; transition: visibility 0s; }
     .toc-sheet-backdrop { position: absolute; inset: 0; background: var(--ink); opacity: 0; transition: opacity .2s; }
@@ -1199,7 +1200,13 @@
       if (sheet) {
         sheet.addEventListener('click', function (e) {
           if (e.target.hasAttribute('data-toc-close')) { setSheetOpen(false); return; }
-          if (e.target.closest('a[href^="#"]')) setTimeout(function () { setSheetOpen(false); }, 100);
+          var link = e.target.closest('a[href^="#"]');
+          if (link) setTimeout(function () {
+            var part = document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+            lastFocused = null; // the reader goes on in the part, not back at the round button
+            setSheetOpen(false);
+            if (part) { if (!part.hasAttribute('tabindex')) part.setAttribute('tabindex', '-1'); part.focus({ preventScroll: true }); }
+          }, 100);
         });
         document.addEventListener('keydown', function (e) {
           if (!sheet.classList.contains('is-open')) return;
