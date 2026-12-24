@@ -103,12 +103,12 @@
   hilang jika panel tertutup secara tidak sengaja. Mulai v1.6, ulasan yang belum ditulis dalam skrin
   <strong>Ulasan Guru Kelas</strong> disimpan dengan cara yang sama. Draf itu mengandungi nombor rujukan kelas dan murid, masa draf disimpan,
   serta nilai atau ayat yang anda pilih atau taip. PBD Helper tidak memasukkan nama atau No. KP murid ke dalam draf; jika anda sendiri
-  menulis nama murid dalam ayat itu, nama itu ada bersama ayat itu. Draf dipadam apabila pelayar ditutup, apabila anda
-  menekan <em>Buang draf</em>, atau sebaik sahaja murid itu berjaya ditulis ke SPPB. Draf tidak pernah dihantar ke mana-mana pelayan.</p>
-  <p>Mulai v1.6, semasa menulis keputusan PBD, Extension turut membaca satu salinan jadual kelas yang SPPB sendiri simpan dalam
-  pelayar anda (<code>localStorage</code> halaman SPPB, <code>pbd_</code> diikuti ID kelas). Tujuannya ialah untuk memastikan isian yang
+  menulis nama murid dalam ayat itu, nama itu tersimpan bersama ayat itu. Draf dipadam apabila pelayar ditutup, apabila anda
+  menekan <em>Buang draf</em>, atau sebaik sahaja murid itu berjaya ditulis ke SPPB dari skrin yang sama. Draf tidak pernah dihantar ke mana-mana pelayan.</p>
+  <p>Mulai v1.6, semasa menulis keputusan PBD, Extension turut membaca satu salinan jadual keputusan PBD kelas yang SPPB sendiri simpan dalam
+  pelayar anda (<code>localStorage</code> halaman SPPB, <code>pbd_</code> diikuti ID kelas). Tujuannya adalah untuk memastikan isian yang
   belum disimpan di halaman itu tidak membatalkan tanda Tidak Ditaksir pada murid. Salinan itu hanya dibaca di dalam halaman SPPB:
-  Extension tidak mengubahnya, tidak menyimpannya dan tidak menghantarnya ke mana-mana pelayan.</p>
+  Extension tidak menulis ke dalamnya, tidak menyimpannya dan tidak menghantarnya ke mana-mana pelayan. SPPB sendiri mengemas kini salinan itu apabila jadual berubah.</p>
 
   <h2>3. Data Yang Disimpan Pada Peranti Anda</h2>
   <p>Extension menyimpan perkara berikut dalam <code>chrome.storage.local</code> (pada peranti
@@ -208,7 +208,7 @@
     halaman SPPB. Tiada data diakses oleh kebenaran ini.</li>
     <li><strong>scripting:</strong> Untuk menyuntik enjin Extension ke dalam halaman
     moeissppb.moe.gov.my bagi membaca halaman SPPB yang anda buka, termasuk mengenal pasti
-    kelas&ndash;mata pelajaran yang sedang dibuka, membaca senarai kelas dan salinan jadual kelas dalam storan halaman itu (Seksyen 2), dan menulis skor. Pada
+    kelas&ndash;mata pelajaran yang sedang dibuka, membaca senarai kelas dan salinan jadual keputusan PBD kelas dalam storan halaman itu (Seksyen 2), dan menulis skor. Pada
     halaman laporan PBD kelas anda sendiri, Extension turut memaparkan satu kad pintasan kecil pada
     skrin (dengan lencana pada bar alat) yang membuka panel sisi &mdash; pintasan untuk kemudahan
     sahaja: ia hanya menambah kad itu sendiri dan tiada yang lain, tidak membaca data halaman,
