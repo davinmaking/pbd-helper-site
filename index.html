@@ -46,7 +46,7 @@
       "inLanguage": "ms-MY",
       "image": "https://pbd.davinhub.com/og-image-v15.png",
       "screenshot": "https://pbd.davinhub.com/og-image-v15.png",
-      "softwareVersion": "1.6.0",
+      "softwareVersion": "1.5.0",
       "featureList": [
         "Rumah: pilih tugas, kemudian pilih kelas terus dalam panel",
         "Set Tahap Penguasaan TP1–TP6 untuk satu kelas penuh",
@@ -119,7 +119,7 @@
           "name": "Apa itu PBD Helper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "PBD Helper ialah extension Chrome (panel sisi) yang membantu guru mengisi skor PBD di sistem SPPB, juga dikenali sebagai MOEIS atau IDME. Panel dibuka dengan skrin Rumah: pilih tugas, pilih kelas, kemudian tetapkan Tahap Penguasaan (TP1 hingga TP6) untuk satu kelas penuh; Usaha, Ulasan dan Kemahiran bahasa dicadangkan mengikut TP. Semasa mengisi PBD atau Ulasan Guru Kelas dalam panel, skrin “Semak sebelum tulis” menunjukkan apa yang akan ditulis dan nama murid yang tidak disentuh, sebelum apa-apa ditulis. Ia berfungsi pada Chrome, Edge, Brave dan Opera di komputer, bukan pada telefon atau Safari."
+            "text": "PBD Helper ialah extension Chrome (panel sisi) yang membantu guru mengisi skor PBD di sistem SPPB, juga dikenali sebagai MOEIS atau IDME. Panel dibuka dengan skrin Rumah: pilih tugas, pilih kelas, kemudian tetapkan Tahap Penguasaan (TP1 hingga TP6) untuk satu kelas penuh; Usaha, Ulasan dan Kemahiran bahasa dicadangkan mengikut TP. Semasa mengisi PBD atau Ulasan Guru Kelas (mulai v1.6.0) dalam panel, skrin “Semak sebelum tulis” menunjukkan apa yang akan ditulis dan nama murid yang tidak disentuh, sebelum apa-apa ditulis. Ia berfungsi pada Chrome, Edge, Brave dan Opera di komputer, bukan pada telefon atau Safari."
           }
         },
         {
@@ -432,7 +432,7 @@
         <p>Alat yang menulis ke SPPB bagi pihak anda perlu jelas tentang hadnya.</p>
         <ul class="points">
           <li><svg aria-hidden="true" focusable="false"><use href="#icon-no"/></svg><div><strong>Menekan &ldquo;Hantar&rdquo;</strong><p>Ia menulis hanya melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar dan tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik. Kelas anda tidak dikunci; simpanan separa dibenarkan.</p></div></li>
-          <li><svg aria-hidden="true" focusable="false"><use href="#icon-no"/></svg><div><strong>Menulis ganti kerja anda</strong><p>Dalam Isi PBD, hanya murid yang belum ada TP, atau yang anda ubah kali ini, ditulis. Murid bertanda Tidak Ditaksir di SPPB tidak diberi TP. Ulasan yang anda taip sendiri di SPPB tidak ditulis ganti. Dalam Ulasan Guru Kelas, ayat lama yang akan diganti ditunjukkan dahulu. Kelas yang sudah dihantar atau disahkan ditanda dikunci: lihat sahaja.</p></div></li>
+          <li><svg aria-hidden="true" focusable="false"><use href="#icon-no"/></svg><div><strong>Menulis ganti kerja anda</strong><p>Dalam Isi PBD, hanya murid yang belum ada TP, atau yang anda ubah kali ini, ditulis. Mulai v1.6.0, murid bertanda Tidak Ditaksir di SPPB tidak diberi TP. Ulasan yang anda taip sendiri di SPPB tidak ditulis ganti. Dalam Ulasan Guru Kelas, ayat lama yang akan diganti ditunjukkan dahulu (mulai v1.6.0). Kelas yang sudah dihantar atau disahkan ditanda dikunci: lihat sahaja.</p></div></li>
           <li><svg aria-hidden="true" focusable="false"><use href="#icon-no"/></svg><div><strong>Mengeluarkan data murid</strong><p>Nama dan No. KP murid kekal dalam SPPB dan pelayar anda. Pelayan lesen menerima cincangan (hash) tanpa nama, ID kelas, ID peranti dan kunci lesen; tiada data murid. <a href="/privacy">Dasar privasi</a>.</p></div></li>
         </ul>
       </div>
@@ -470,7 +470,7 @@
           <p class="feature-tag">Semak &amp; baca semula</p>
           <h3>Lihat apa yang akan ditulis. Kemudian lihat apa yang benar-benar tertulis.</h3>
           <p>Semasa mengisi PBD dalam panel, skrin <strong>&ldquo;Semak sebelum tulis&rdquo;</strong> menunjukkan berapa murid akan ditulis, medan demi medan, dan nama murid yang tidak disentuh, dikumpulkan mengikut sebab. Anda tekan <strong>Tulis</strong> hanya selepas angka itu betul.</p>
-          <p>Ulasan Guru Kelas juga melalui skrin Semak: ulasan baharu, ulasan yang akan diganti (ayat lama dan ayat baharu), dan nama murid yang tidak disentuh.</p>
+          <p>Mulai v1.6.0, Ulasan Guru Kelas juga melalui skrin Semak: ulasan baharu, ulasan yang akan diganti (ayat lama dan ayat baharu), dan nama murid yang tidak disentuh.</p>
           <p>Selepas simpan, setiap murid dibaca semula dari SPPB dan ditanda <strong>Tersimpan</strong> atau <strong>Gagal</strong>, dengan butang <strong>&ldquo;Cuba lagi&rdquo;</strong> untuk yang gagal. Mesej &ldquo;Berjaya&rdquo; sahaja tidak cukup.</p>
         </div>
         <div class="shot">
@@ -621,7 +621,7 @@
         <h2 class="sh-title" id="faq-title">Soalan lazim</h2>
       </div>
       <div class="faq-box" id="faqList">
-        <div class="faq-item"><button><span>Apa itu PBD Helper?</span><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button><div class="faq-answer"><p>PBD Helper ialah extension Chrome (panel sisi) yang membantu guru mengisi skor PBD di sistem SPPB, juga dikenali sebagai MOEIS atau IDME. Panel dibuka dengan skrin Rumah: pilih tugas, pilih kelas, kemudian tetapkan Tahap Penguasaan (TP1 hingga TP6) untuk satu kelas penuh; Usaha, Ulasan dan Kemahiran bahasa dicadangkan mengikut TP. Semasa mengisi PBD atau Ulasan Guru Kelas dalam panel, skrin &ldquo;Semak sebelum tulis&rdquo; menunjukkan apa yang akan ditulis dan nama murid yang tidak disentuh, sebelum apa-apa ditulis. Ia berfungsi pada Chrome, Edge, Brave dan Opera di komputer, bukan pada telefon atau Safari.</p></div></div>
+        <div class="faq-item"><button><span>Apa itu PBD Helper?</span><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button><div class="faq-answer"><p>PBD Helper ialah extension Chrome (panel sisi) yang membantu guru mengisi skor PBD di sistem SPPB, juga dikenali sebagai MOEIS atau IDME. Panel dibuka dengan skrin Rumah: pilih tugas, pilih kelas, kemudian tetapkan Tahap Penguasaan (TP1 hingga TP6) untuk satu kelas penuh; Usaha, Ulasan dan Kemahiran bahasa dicadangkan mengikut TP. Semasa mengisi PBD atau Ulasan Guru Kelas (mulai v1.6.0) dalam panel, skrin &ldquo;Semak sebelum tulis&rdquo; menunjukkan apa yang akan ditulis dan nama murid yang tidak disentuh, sebelum apa-apa ditulis. Ia berfungsi pada Chrome, Edge, Brave dan Opera di komputer, bukan pada telefon atau Safari.</p></div></div>
         <div class="faq-item"><button><span>Adakah PBD Helper rasmi daripada KPM?</span><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button><div class="faq-answer"><p>Tidak. PBD Helper ialah alat bantuan bebas yang tidak berafiliasi, ditaja atau disahkan oleh KPM/MOE atau sistem SPPB. Ia hanya menulis melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar, tidak pernah menekan &ldquo;Hantar&rdquo; secara automatik, dan semua data murid kekal dalam SPPB.</p></div></div>
         <div class="faq-item"><button><span>Adakah data murid saya selamat?</span><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button><div class="faq-answer"><p>Ya. Tiada nama atau No. KP murid dikeluarkan dari peranti anda. Extension hanya menulis skor melalui butang &ldquo;Simpan&rdquo; SPPB yang sebenar, dan semua data murid kekal dalam SPPB. Pelayan lesen menerima cincangan (hash) SHA-256 tanpa nama, ID kelas, ID peranti, kunci lesen (jika ada) dan versi extension; tiada nama atau No. KP murid. Baca dasar privasi penuh di <a href="/privacy">pbd.davinhub.com/privacy</a>.</p></div></div>
         <div class="faq-item"><button><span>Apa beza Percuma dengan Pro, dan bagaimana saya aktifkan kunci?</span><svg aria-hidden="true" focusable="false"><use href="#icon-chevron"/></svg></button><div class="faq-answer"><p>Percuma membolehkan anda mengisi 1 kelas–mata pelajaran dengan semua ciri Isi PBD: set TP, &ldquo;Semak sebelum tulis&rdquo;, Tulis dan bacaan semula; Ulasan Guru Kelas dan Cetakan Laporan percuma tanpa had. Pro (RM59, sekali bayar) membuka penggunaan tanpa had kelas–mata pelajaran, Excel pukal untuk semua kelas sekali gus, serta Markah UASA melalui Excel. Cara paling mudah: tekan &ldquo;Naik taraf Pro — RM59&rdquo; di bahagian bawah skrin Rumah dalam panel; Pro aktif sendiri selepas bayar. Anda juga boleh membeli di <a href="/beli">pbd.davinhub.com/beli</a> melalui Billplz (FPX); kunci lesen bermula dengan PBDH- dihantar ke <span class="nb">e-mel</span> anda. Kemudian, dalam panel, tekan &ldquo;Sudah beli? Aktifkan kunci&rdquo;, tampal kunci itu dan tekan &ldquo;Aktifkan&rdquo;.</p></div></div>
