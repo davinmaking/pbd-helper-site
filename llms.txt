@@ -4,7 +4,7 @@
 
 ## Fakta utama
 - Nama: PBD Helper
-- Versi semasa: 1.5.0 di Chrome Web Store; 1.6.0 dihantar pada 24 Disember 2026 dan sedang disemak oleh Chrome Web Store. Laman ini menerangkan 1.6.0. Dalam 1.5.0, Ulasan Guru Kelas belum ada skrin Semak, dan murid bertanda Tidak Ditaksir akan ditulis jika guru memberinya TP.
+- Versi semasa: 1.6.0 (di Chrome Web Store sejak 24 Disember 2026).
 - Jenis: Chrome / Chromium extension (Chrome, Edge, Brave, Opera). Ia extension komputer, bukan aplikasi telefon atau Safari.
 - Sistem disokong: SPPB / MOEIS / IDME (moeissppb.moe.gov.my)
 - Fungsi: isi PBD iaitu Tahap Penguasaan (TP1 hingga TP6), Usaha Murid, Ulasan Guru, Kemahiran bahasa (Mendengar & Bertutur / Membaca / Menulis, atau LSRW) dan Intervensi; markah UASA (0–100) melalui Excel (Pro, sejak v1.4); cetak laporan PBD seluruh kelas (Cetakan Laporan).
