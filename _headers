@@ -15,3 +15,10 @@
 # The font files never change under the same name.
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The preview addresses hold the same pages: only the real domain belongs in search results.
+https://pbd-helper-site.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.pbd-helper-site.pages.dev/*
+  X-Robots-Tag: noindex
