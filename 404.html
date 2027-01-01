@@ -80,7 +80,7 @@
           path: '/pbd/404' + location.pathname,
           ref: document.referrer || undefined,
         });
-        const url = 'https://davinhub-api.davin-making.workers.dev/api/stats/hit';
+        const url = 'https://davinhub.com/api/stats/hit';
         if (navigator.sendBeacon) navigator.sendBeacon(url, payload);
         else fetch(url, { method: 'POST', body: payload, keepalive: true });
       } catch (_) { /* ignore */ }

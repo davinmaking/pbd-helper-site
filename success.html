@@ -130,7 +130,7 @@
   </footer>
 
   <script>
-    const API = 'https://davinhub-api.davin-making.workers.dev';
+    const API = 'https://davinhub.com';
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref');
     const elKey = document.getElementById('key');
@@ -194,7 +194,7 @@
           path: '/pbd' + location.pathname,
           ref: document.referrer || undefined,
         });
-        const url = 'https://davinhub-api.davin-making.workers.dev/api/stats/hit';
+        const url = 'https://davinhub.com/api/stats/hit';
         if (navigator.sendBeacon) navigator.sendBeacon(url, payload);
         else fetch(url, { method: 'POST', body: payload, keepalive: true });
       } catch (_) { /* ignore */ }
